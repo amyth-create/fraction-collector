@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fraction Collector: launch video</title>
+<!-- The app's own stylesheets, unchanged. Everything inside #app is the app's real markup. -->
+<link rel="stylesheet" href="/webapp/css/app.css">
+<link rel="stylesheet" href="/webapp/css/viewer-layer.css">
+<style>
+  :root { color-scheme: light; }
+  html, body { width: 1920px; height: 1080px; }
+  body { display: block; }
+  #frame { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+  .scene { position: absolute; inset: 0; }
+
+  /* ---------- hook */
+  #s1 { background: var(--ink); overflow: hidden; z-index: 30; }
+  #wall { position: absolute; left: -200px; top: -500px; width: 2400px; height: 2400px; transform: rotate(-7deg); opacity: 0.3; filter: blur(1.2px); }
+  .col { position: absolute; top: 0; width: 560px; }
+  .col img { display: block; width: 560px; margin-bottom: 26px; border-radius: 4px; }
+  #s1 .veil { position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgb(31 29 26 / 0.72) 0%, rgb(31 29 26 / 0.35) 55%, rgb(31 29 26 / 0.8) 100%); }
+  #hook { position: absolute; left: 0; right: 0; top: 428px; text-align: center; color: var(--on-ink); font-size: 138px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.1; white-space: nowrap; }
+  #hook span { display: inline-block; }
+
+  /* ---------- reveal and outro */
+  .wordmark { position: absolute; left: 0; right: 0; text-align: center; font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .sub { position: absolute; left: 0; right: 0; text-align: center; color: var(--muted); font-weight: 500; letter-spacing: -0.01em; white-space: nowrap; }
+  #s2 .wordmark { top: 318px; font-size: 168px; }
+  #s2 .sub { top: 532px; font-size: 50px; }
+  #s2chips { position: absolute; left: 0; right: 0; top: 700px; display: flex; justify-content: center; gap: 26px; }
+  #s2chips .slot { width: auto; }
+  #s2chips .chip { zoom: 2.3; }
+
+  #s6 .wordmark { top: 150px; font-size: 150px; }
+  #s6 .sub { top: 336px; font-size: 50px; }
+  #tubes { position: absolute; left: 0; right: 0; top: 486px; display: flex; justify-content: center; gap: 74px; }
+  .tube { width: 250px; text-align: center; }
+  .glass { position: relative; width: 104px; height: 300px; margin: 0 auto; border: 5px solid var(--ink); border-top: 0; border-radius: 0 0 52px 52px; overflow: hidden; background: var(--surface); }
+  .glass::before { content: ""; position: absolute; left: -5px; right: -5px; top: 0; height: 5px; background: var(--ink); }
+  .fill { position: absolute; left: 0; right: 0; bottom: 0; background: rgb(var(--c)); }
+  .lip { width: 132px; height: 12px; margin: 0 auto; border-radius: 6px; background: var(--ink); }
+  .tube b { display: block; margin-top: 22px; font-size: 31px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
+  .tube i { display: block; margin-top: 2px; font-style: normal; font-size: 25px; color: var(--muted); white-space: nowrap; }
+  #foot { position: absolute; left: 0; right: 0; top: 968px; text-align: center; font-size: 31px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+
+  /* ---------- the tablet */
+  #device { position: absolute; left: 194px; top: 172px; width: 1532px; height: 874px; border-radius: 34px; background: var(--ink); box-shadow: 0 40px 90px rgb(31 29 26 / 0.28), 0 4px 14px rgb(31 29 26 / 0.2); }
+  #screen { position: absolute; left: 14px; top: 14px; width: 1504px; height: 846px; overflow: hidden; border-radius: 21px; background: var(--bg); }
+  #app { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; transform-origin: 0 0; background: var(--bg);
+         display: grid; grid-template-rows: var(--bar-h) minmax(0, 1fr); grid-template-columns: minmax(0, 1fr) auto; }
+  #pageWrap { position: absolute; left: 20px; width: 900px; height: 1164px; background: #fff; }
+  #pageWrap > img { display: block; width: 100%; height: 100%; }
+  .selRect { background: rgb(47 134 246 / 0.3); }
+  #touch { position: absolute; left: 0; top: 0; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; z-index: 50;
+           background: rgb(31 29 26 / 0.22); box-shadow: 0 0 0 2px rgb(255 255 255 / 0.85), 0 2px 10px rgb(0 0 0 / 0.25); pointer-events: none; }
+  #backdrop { position: absolute; inset: 0; z-index: 8; background: rgb(20 18 15 / 0.45); }
+  #exporter { position: absolute; left: 0; right: 0; top: 0; z-index: 9; margin-top: 58px; max-height: 688px; overflow: hidden; }
+  #exPreview { max-height: 216px; overflow: hidden; }
+  #list { overflow: hidden; }
+  .cardwrap { overflow: hidden; }
+  #fly { position: absolute; z-index: 20; border: 1px solid var(--line); border-radius: 6px; background: #fff; box-shadow: var(--shadow); }
+  #tag { position: absolute; z-index: 3; }
+  #hint { white-space: nowrap; }
+
+  /* ---------- captions */
+  #caption { position: absolute; left: 0; right: 0; top: 52px; height: 90px; z-index: 20; }
+  .cap { position: absolute; left: 0; right: 0; top: 0; text-align: center; font-size: 62px; font-weight: 750; letter-spacing: -0.025em; line-height: 90px; color: var(--ink); white-space: nowrap; }
+  .cap mark { position: relative; background: none; color: inherit; padding: 0 10px; margin: 0 -4px; }
+  .cap mark::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 8px; width: var(--w, 100%); border-radius: 8px; background: rgb(var(--c) / 0.5); z-index: -1; }
+</style>
+</head>
+<body>
+<div id="frame">
+
+  <!-- 2. Reveal -->
+  <section class="scene" id="s2">
+    <div class="wordmark">Fraction Collector</div>
+    <div class="sub">The PDF reader that separates what matters.</div>
+    <div id="s2chips"></div>
+  </section>
+
+  <!-- 6. Outro -->
+  <section class="scene" id="s6">
+    <div class="wordmark">Fraction Collector</div>
+    <div class="sub">Read once. Keep the fractions that matter.</div>
+    <div id="tubes"></div>
+    <div id="foot">Highlights, figures and notes &rarr; Markdown or Word</div>
+  </section>
+
+  <!-- 3 to 5. The app, on a tablet -->
+  <div id="device"><div id="screen"><div id="app"></div></div></div>
+  <div id="caption">
+    <div class="cap" id="cap1">Highlight a sentence. <mark class="c-green">Pick what it is.</mark></div>
+    <div class="cap" id="cap2">Box a figure. <mark class="c-blue">It's saved as an image.</mark></div>
+    <div class="cap" id="cap3">Export to Markdown or Word, <mark class="c-yellow">sorted by colour.</mark></div>
+  </div>
+
+  <!-- 1. Hook -->
+  <section class="scene" id="s1">
+    <div id="wall"></div>
+    <div class="veil"></div>
+    <div id="hook"></div>
+  </section>
+</div>
+
+<script type="module">
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, x) => a + (b - a) * x;
+const easeOut = x => 1 - Math.pow(1 - x, 3);
+const easeIn = x => x * x * x;
+const easeInOut = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const back = x => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+/** Piecewise track: keys are [time, value]; values may be numbers or arrays. Eases between keys. */
+function track(t, keys, ease = easeInOut) {
+  if (t <= keys[0][0]) return keys[0][1];
+  for (let i = 1; i < keys.length; i++) {
+    if (t <= keys[i][0]) {
+      const [t0, v0] = keys[i - 1], [t1, v1] = keys[i];
+      const x = ease(prog(t, t0, t1));
+      return Array.isArray(v0) ? v0.map((v, k) => lerp(v, v1[k], x)) : lerp(v0, v1, x);
+    }
+  }
+  return keys[keys.length - 1][1];
+}
+const el = (tag, props = {}, ...kids) => {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) k === 'class' ? node.className = v : k === 'style' ? node.style.cssText = v : node.setAttribute(k, v);
+  node.append(...kids.filter(Boolean));
+  return node;
+};
+const icon = name => {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('class', 'ic');
+  const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+  use.setAttribute('href', '#i-' + name);
+  svg.append(use);
+  return svg;
+};
+
+const data = await (await fetch('../assets/data.json')).json();
+const L = data.labels;                               // colour -> the user's label
+const ORDER = ['yellow', 'green', 'red', 'blue'];    // palette order, as in the app
+const chip = (colour, props = {}, count) =>
+  el('button', { type: 'button', class: `chip c-${colour}`, ...props }, L[colour], count !== undefined && el('span', { class: 'n' }, String(count)));
+
+// ------------------------------------------------------------ build the app from its real markup
+const src = new DOMParser().parseFromString(await (await fetch('/webapp/index.html')).text(), 'text/html');
+const app = $('app');
+const pick = id => document.importNode(src.getElementById(id), true);
+document.body.prepend(document.importNode(src.querySelector('svg[aria-hidden], body > svg') || src.querySelector('svg'), true));
+
+const bar = pick('bar');
+const stage = el('main', { id: 'stage' });
+const panel = pick('panel');
+panel.hidden = false;
+app.append(bar, stage, panel);
+bar.querySelector('#docTitle').textContent = data.title;
+bar.querySelector('#pageInput').value = String(data.page.n);
+bar.querySelector('#pageCount').textContent = `/ ${data.paper.pages}`;
+bar.querySelector('#zoomLabel').textContent = '110%';
+bar.querySelector('#btnNotes').setAttribute('aria-pressed', 'true');
+
+const PAGE_TOP = -178;                                // how far the paper is scrolled
+const pageWrap = el('div', { id: 'pageWrap', style: `top:${PAGE_TOP}px` }, el('img', { src: '../assets/page.png' }));
+const layer = el('div', { class: 'prLayer' });
+pageWrap.append(layer);
+const selBar = pick('selBar');
+selBar.hidden = false;
+for (const c of ORDER) selBar.querySelector('#selChips').append(chip(c));
+const hint = pick('hint');
+hint.hidden = false;
+hint.querySelector('#hintText').textContent = 'Drag a box around a figure';
+stage.append(pageWrap, selBar, hint);
+
+// page fractions -> rectangles on the page layer
+const pct = v => (v * 100).toFixed(3) + '%';
+const place = (node, [x1, y1, x2, y2]) => Object.assign(node.style, { left: pct(x1), top: pct(y1), width: pct(x2 - x1), height: pct(y2 - y1) });
+const HL = {};
+for (const colour of ['green', 'yellow', 'red']) {
+  const rects = data.marks[colour];
+  const total = rects.reduce((s, r) => s + (r[2] - r[0]), 0);
+  HL[colour] = { rects, total, sel: [], marks: [] };
+  for (const r of rects) {
+    const s = el('div', { class: 'selRect' }), m = el('div', { class: `prMark c-${colour}` });
+    place(s, r); place(m, r);
+    layer.append(m, s);
+    HL[colour].sel.push(s); HL[colour].marks.push(m);
+  }
+}
+const band = el('div', { class: 'prBand' });
+const region = el('div', { class: 'prRegion c-blue' });
+place(region, data.figure);
+layer.append(region, band);
+const tag = el('div', { id: 'tag' });
+stage.append(tag);
+
+// notes panel: the cards the app would draw
+const list = panel.querySelector('#list');
+const empty = el('div', { class: 'empty' }, el('b', {}, 'Nothing saved yet'),
+  'Select text and pick a colour to highlight it. Use Figure to box a figure, or Note to pin a comment to the page.');
+const pageHead = el('div', { class: 'page-head' }, `Page ${data.page.n}`);
+const listInner = el('div', {});
+list.append(empty, listInner);
+listInner.append(pageHead);
+const CARDS = [
+  { colour: 'green', kind: L.green, quote: data.quotes.green, at: 7.0 },
+  { colour: 'yellow', kind: L.yellow, quote: data.quotes.yellow, at: 7.75 },
+  { colour: 'red', kind: L.red, quote: data.quotes.red, at: 8.5 },
+  { colour: 'blue', kind: `${L.blue} · Figure`, image: '../assets/figure.png', at: 11.0 },
+];
+for (const c of CARDS) {
+  const edit = el('button', { type: 'button', class: 'icon-btn' }, icon('edit'));
+  c.card = el('div', { class: `card c-${c.colour}` },
+    el('div', { class: 'card-kind' }, c.kind),
+    c.quote && el('div', { class: 'card-quote' }, c.quote),
+    c.image && el('img', { src: c.image, alt: 'Figure on page 2' }),
+    edit);
+  c.wrap = el('div', { class: 'cardwrap' }, c.card);
+  listInner.append(c.wrap);
+}
+const filters = panel.querySelector('#filters');
+let filterState = -1;
+function setCount(n) {
+  if (n === filterState) return;
+  filterState = n;
+  panel.querySelector('#panelCount').textContent = String(n);
+  const badge = bar.querySelector('#noteCount');
+  badge.textContent = String(n);
+  badge.hidden = n === 0;
+  const used = ORDER.filter(c => CARDS.slice(0, n).some(k => k.colour === c));
+  filters.replaceChildren(el('button', { type: 'button', class: 'chip plain', 'aria-pressed': 'true' }, 'All'),
+    ...used.map(c => chip(c, { 'aria-pressed': 'false' }, 1)));
+  filters.hidden = used.length < 2;
+  empty.hidden = n > 0;
+  pageHead.hidden = n === 0;
+}
+
+// export dialog
+const backdrop = el('div', { id: 'backdrop' });
+const dlg = pick('exporter');
+dlg.setAttribute('open', '');
+app.append(backdrop, dlg);
+dlg.querySelector('#exTitle').value = data.title;
+for (const c of ORDER) dlg.querySelector('#exTypes').append(chip(c, { 'aria-pressed': 'true' }, 1));
+const pre = dlg.querySelector('#exPreview');
+pre.textContent = data.markdown;
+const base = `${data.slug}-notes`;
+dlg.querySelector('#exSummary').textContent = `3 highlights · 1 figure → ${base}.zip (zip with ${base}.md and 1 image)`;
+
+const fly = el('img', { id: 'fly', src: '../assets/figure.png' });
+const touch = el('div', { id: 'touch' });
+app.append(fly, touch);
+
+// ------------------------------------------------------------ hook, reveal, outro
+for (const [i, pages] of [[0, [3, 2, 4, 3]], [1, [4, 3, 2, 4]], [2, [2, 4, 3, 2]], [3, [3, 2, 4, 3]]]) {
+  const col = el('div', { class: 'col', style: `left:${i * 606}px` });
+  for (const p of pages) col.append(el('img', { src: p === 2 ? '../assets/page.png' : `../assets/page${p}.png` }));
+  $('wall').append(col);
+}
+const HOOK = ['Every', 'paper', 'is', 'a'];
+const hookWords = HOOK.map(w => el('span', {}, w + '\u00a0'));
+const mixture = [...'mixture.'].map(ch => el('span', {}, ch));
+$('hook').append(...hookWords, ...mixture);
+const RGB = { yellow: '245 196 0', green: '52 181 86', red: '239 75 63', blue: '47 134 246' };
+
+const s2slots = ORDER.map(c => { const slot = el('div', { class: 'slot' }, chip(c)); $('s2chips').append(slot); return slot; });
+const TUBES = [['yellow', 0.46], ['green', 0.78], ['red', 0.34], ['blue', 0.6]].map(([c, level], i) => {
+  const fill = el('div', { class: `fill c-${c}` });
+  const node = el('div', { class: 'tube' }, el('div', { class: 'lip' }), el('div', { class: 'glass' }, fill), el('b', {}, L[c]), el('i', {}, '#' + L[c].toLowerCase().replace(/\s+/g, '-')));
+  $('tubes').append(node);
+  return { node, fill, level, at: 17.0 + i * 0.25 };
+});
+
+// ------------------------------------------------------------ measure once, at rest
+await document.fonts.ready;
+await Promise.all([...document.images].map(img => img.decode().catch(() => {})));
+setCount(4);
+const appBox = app.getBoundingClientRect();
+const inApp = node => { const r = node.getBoundingClientRect(); return { x: r.left - appBox.left, y: r.top - appBox.top, w: r.width, h: r.height }; };
+const centre = node => { const r = inApp(node); return [r.x + r.w / 2, r.y + r.h / 2]; };
+for (const c of CARDS) c.h = c.wrap.getBoundingClientRect().height;
+const listH = list.clientHeight - 4;
+const allH = listInner.getBoundingClientRect().height;
+const figSlot = inApp(CARDS[3].card.querySelector('img'));
+const overflow = Math.max(0, allH + 28 - listH);
+const pageBox = inApp(pageWrap);
+const onPage = ([fx, fy]) => [pageBox.x + fx * pageBox.w, pageBox.y + fy * pageBox.h];
+const figBox = { x: pageBox.x + data.figure[0] * pageBox.w, y: pageBox.y + data.figure[1] * pageBox.h,
+                 w: (data.figure[2] - data.figure[0]) * pageBox.w, h: (data.figure[3] - data.figure[1]) * pageBox.h };
+const P = {
+  greenChip: centre(selBar.querySelectorAll('.chip')[1]),
+  figureTool: centre(bar.querySelector('[data-tool="figure"]')),
+  exportBtn: centre(bar.querySelector('#btnExport')),
+  pre: inApp(pre),
+};
+const preMax = pre.scrollHeight - pre.clientHeight;
+const lineEnds = colour => HL[colour].rects.map(r => [onPage([r[0], (r[1] + r[3]) / 2]), onPage([r[2], (r[1] + r[3]) / 2])]);
+const G = lineEnds('green'), Y = lineEnds('yellow'), R = lineEnds('red');
+setCount(0);
+
+// ------------------------------------------------------------ the timeline
+const SCALE = 1504 / 1280;
+function camera(t) {
+  const [z, fx, fy] = track(t, [
+    [5.0, [1, 640, 360]], [5.3, [1, 640, 360]], [6.0, [1.42, 470, 480]], [6.75, [1.42, 470, 480]], [7.3, [1, 640, 360]],
+    [9.85, [1, 640, 360]], [10.4, [1.5, 665, 300]], [11.0, [1.5, 665, 300]], [11.55, [1, 640, 360]],
+    [13.65, [1, 640, 360]], [14.3, [1.5, 640, 500]],
+  ]);
+  const s = SCALE * z;
+  const tx = clamp(752 - fx * s, 1504 - 1280 * s, 0), ty = clamp(423 - fy * s, 846 - 720 * s, 0);
+  app.style.transform = `translate(${tx.toFixed(2)}px, ${ty.toFixed(2)}px) scale(${s.toFixed(4)})`;
+}
+
+/** How much of a highlight is selected (0..1), drawn across its lines. */
+function drawSelection(colour, amount, asMark) {
+  const h = HL[colour];
+  let done = amount * h.total;
+  h.rects.forEach((r, i) => {
+    const w = r[2] - r[0], part = clamp(done / w);
+    done -= w;
+    h.sel[i].style.display = !asMark && part > 0 ? '' : 'none';
+    h.sel[i].style.width = pct(w * part);
+    h.marks[i].style.display = asMark ? '' : 'none';
+  });
+}
+
+function finger(t) {
+  const far = [760, 560];
+  // [time, [x, y, pressed, visible]]
+  const k = track(t, [
+    [5.05, [...far, 0, 0]], [5.15, [...far, 0, 1]], [5.38, [...G[0][0], 0, 1]], [5.42, [...G[0][0], 1, 1]],
+    [5.78, [...G[0][1], 1, 1]], [5.8, [...G[1][0], 1, 1]], [5.95, [...G[1][1], 1, 1]], [6.0, [...G[1][1], 0, 1]],
+    [6.2, [...G[1][1], 0, 1]], [6.44, [...P.greenChip, 0, 1]], [6.5, [...P.greenChip, 1, 1]], [6.62, [...P.greenChip, 0, 1]],
+    [7.0, [...P.greenChip, 0, 1]], [7.3, [...Y[0][0], 0, 1]], [7.34, [...Y[0][0], 1, 1]], [7.43, [...Y[0][1], 1, 1]], [7.44, [...Y[1][0], 1, 1]], [7.5, [...Y[1][1], 1, 1]], [7.56, [...Y[1][1], 0, 1]],
+    [7.8, [...Y[1][1], 0, 1]], [8.04, [...R[0][0], 0, 1]], [8.08, [...R[0][0], 1, 1]], [8.13, [...R[0][1], 1, 1]], [8.14, [...R[1][0], 1, 1]], [8.22, [...R[1][1], 1, 1]], [8.25, [...R[2][1], 1, 1]], [8.32, [...R[2][1], 0, 1]],
+    [9.25, [...R[2][1], 0, 1]], [9.7, [...P.figureTool, 0, 1]], [9.75, [...P.figureTool, 1, 1]], [9.85, [...P.figureTool, 0, 1]],
+    [10.0, [figBox.x, figBox.y, 0, 1]], [10.05, [figBox.x, figBox.y, 1, 1]], [10.95, [figBox.x + figBox.w, figBox.y + figBox.h, 1, 1]], [11.02, [figBox.x + figBox.w, figBox.y + figBox.h, 0, 1]],
+    [12.7, [figBox.x + figBox.w, figBox.y + figBox.h, 0, 1]], [13.2, [...P.exportBtn, 0, 1]], [13.25, [...P.exportBtn, 1, 1]], [13.36, [...P.exportBtn, 0, 1]],
+    [13.45, [...P.exportBtn, 0, 1]], [13.6, [...P.exportBtn, 0, 0]],
+  ]);
+  touch.style.transform = `translate(${k[0].toFixed(2)}px, ${k[1].toFixed(2)}px) scale(${lerp(1, 0.72, k[2]).toFixed(3)})`;
+  touch.style.opacity = (k[3] * lerp(0.75, 1, k[2])).toFixed(3);
+  return k;
+}
+
+function seek(t) {
+  // ---- 1. hook
+  const s1 = $('s1');
+  const lift = easeInOut(prog(t, 2.2, 2.5));
+  s1.style.display = t < 2.5 ? '' : 'none';
+  s1.style.transform = `translateY(${(-1080 * lift).toFixed(1)}px)`;
+  $('wall').style.transform = `rotate(-7deg) translateY(${(-t * 150).toFixed(1)}px)`;
+  hookWords.forEach((w, i) => {
+    const x = easeOut(prog(t, 0.04 + i * 0.1, 0.3 + i * 0.1));
+    w.style.opacity = x.toFixed(3);
+    w.style.transform = `translateY(${((1 - x) * 46).toFixed(1)}px)`;
+  });
+  mixture.forEach((ch, i) => {
+    const x = easeOut(prog(t, 0.44, 0.7));
+    const split = prog(t, 1.5 + i * 0.03, 1.62 + i * 0.03);
+    const colour = RGB[ORDER[i % 4]];
+    ch.style.opacity = x.toFixed(3);
+    ch.style.color = split > 0 ? `rgb(${colour})` : '';
+    const hop = Math.sin(Math.PI * split) * -18 + (1 - x) * 46;
+    ch.style.transform = `translateY(${hop.toFixed(1)}px)`;
+  });
+
+  // ---- 2. reveal
+  const s2 = $('s2');
+  s2.style.display = t >= 2.2 && t < 5.05 ? '' : 'none';
+  const out2 = easeIn(prog(t, 4.75, 5.0));
+  s2.style.opacity = (1 - out2).toFixed(3);
+  s2.style.transform = `translateY(${(-40 * out2).toFixed(1)}px)`;
+  const wm = easeOut(prog(t, 2.45, 2.85)), sb = easeOut(prog(t, 2.65, 2.95));
+  s2.querySelector('.wordmark').style.cssText = `opacity:${wm.toFixed(3)};transform:translateY(${((1 - wm) * 40).toFixed(1)}px)`;
+  s2.querySelector('.sub').style.cssText = `opacity:${sb.toFixed(3)};transform:translateY(${((1 - sb) * 26).toFixed(1)}px)`;
+  s2slots.forEach((slot, i) => {
+    const p = prog(t, 3.0 + i * 0.25, 3.3 + i * 0.25);
+    slot.style.opacity = clamp(p * 4).toFixed(3);
+    slot.style.transform = `translateY(${((1 - easeOut(p)) * -70).toFixed(1)}px) scale(${lerp(0.6, 1, back(p)).toFixed(3)})`;
+  });
+
+  // ---- 3 to 5. the app
+  const device = $('device');
+  const inD = easeOut(prog(t, 5.0, 5.4)), outD = easeIn(prog(t, 16.25, 16.5));
+  device.style.display = t >= 5.0 && t < 16.5 ? '' : 'none';
+  device.style.opacity = (inD * (1 - outD)).toFixed(3);
+  device.style.transform = `translateY(${((1 - inD) * 90 + outD * 50).toFixed(1)}px) scale(${lerp(0.97, 1, inD).toFixed(4)})`;
+  camera(t);
+  finger(t);
+
+  // text highlights
+  drawSelection('green', t < 5.78 ? prog(t, 5.42, 5.78) * (HL.green.rects[0][2] - HL.green.rects[0][0]) / HL.green.total
+    : lerp((HL.green.rects[0][2] - HL.green.rects[0][0]) / HL.green.total, 1, prog(t, 5.8, 5.95)), t >= 6.55);
+  drawSelection('yellow', prog(t, 7.34, 7.5), t >= 7.5);
+  drawSelection('red', prog(t, 8.08, 8.25), t >= 8.25);
+
+  // "Highlight as" bar
+  const pillIn = back(prog(t, 6.0, 6.28)), pillOut = easeIn(prog(t, 6.68, 6.88));
+  selBar.style.display = t >= 6.0 && t < 6.9 ? '' : 'none';
+  selBar.style.opacity = (clamp(prog(t, 6.0, 6.12)) * (1 - pillOut)).toFixed(3);
+  selBar.style.transform = `translateX(-50%) translateY(${((1 - pillIn) * 44 + pillOut * 30).toFixed(1)}px)`;
+  selBar.querySelectorAll('.chip')[1].setAttribute('aria-pressed', String(t >= 6.5));
+
+  // little label that pops beside the quick highlights
+  const quick = t >= 7.5 && t < 8.2 ? ['yellow', 7.5, Y] : t >= 8.25 && t < 8.95 ? ['red', 8.25, R] : null;
+  tag.style.display = quick ? '' : 'none';
+  if (quick) {
+    const [colour, at, ends] = quick;
+    if (tag.dataset.c !== colour) { tag.dataset.c = colour; tag.replaceChildren(chip(colour, { 'aria-pressed': 'true' })); }
+    const a = back(prog(t, at, at + 0.22)), o = 1 - easeIn(prog(t, at + 0.5, at + 0.7));
+    const last = ends[ends.length - 1][1];
+    tag.style.left = (last[0] + 10).toFixed(1) + 'px';
+    tag.style.top = (last[1] - 56 - 19).toFixed(1) + 'px';
+    tag.style.opacity = (clamp(prog(t, at, at + 0.08)) * o).toFixed(3);
+    tag.style.transform = `scale(${lerp(0.5, 1, a).toFixed(3)})`;
+    tag.style.transformOrigin = '0 50%';
+  }
+
+  // notes panel
+  setCount(CARDS.filter(c => t >= c.at).length);
+  for (const c of CARDS) {
+    const open = easeOut(prog(t, c.at, c.at + 0.3));
+    c.wrap.style.height = (c.h * open).toFixed(1) + 'px';
+    c.wrap.style.display = t >= c.at ? '' : 'none';
+    const landed = c.image ? 11.5 : c.at;
+    const flash = t >= landed ? 0.35 * (1 - easeOut(prog(t, landed, landed + 0.9))) : 0;
+    c.card.style.background = flash > 0.004 ? `rgb(${RGB[c.colour]} / ${flash.toFixed(3)})` : '';
+    c.card.style.opacity = clamp(prog(t, c.at, c.at + 0.18)).toFixed(3);
+    if (c.image) c.card.querySelector('img').style.visibility = t >= 11.5 ? 'visible' : 'hidden';
+  }
+  listInner.style.transform = `translateY(${(-overflow * easeInOut(prog(t, 11.0, 11.4))).toFixed(1)}px)`;
+
+  // figure tool
+  const mode = t >= 9.75 && t < 11.0 ? 'figure' : 'select';
+  for (const btn of bar.querySelectorAll('#tools button')) btn.setAttribute('aria-checked', String(btn.dataset.tool === mode));
+  const hintIn = back(prog(t, 9.78, 10.02)), hintOut = easeIn(prog(t, 10.95, 11.1));
+  hint.style.display = t >= 9.78 && t < 11.1 ? '' : 'none';
+  hint.style.opacity = (clamp(prog(t, 9.78, 9.88)) * (1 - hintOut)).toFixed(3);
+  hint.style.transform = `translateX(-50%) translateY(${((1 - hintIn) * 44).toFixed(1)}px)`;
+  const drag = prog(t, 10.05, 10.95);
+  band.style.display = t >= 10.05 && t < 11.0 ? '' : 'none';
+  place(band, [data.figure[0], data.figure[1], lerp(data.figure[0], data.figure[2], drag), lerp(data.figure[1], data.figure[3], drag)]);
+  region.style.display = t >= 11.0 ? '' : 'none';
+  region.style.boxShadow = t >= 11.0 && t < 12.0 ? `0 0 0 4px rgb(${RGB.blue} / ${(0.75 * (1 - prog(t, 11.3, 12.0))).toFixed(3)})` : '';
+  // the crop travels to its card
+  const f = easeInOut(prog(t, 11.05, 11.5));
+  fly.style.display = t >= 11.0 && t < 11.5 ? '' : 'none';
+  const slotY = figSlot.y - overflow;
+  Object.assign(fly.style, { left: lerp(figBox.x, figSlot.x, f).toFixed(1) + 'px', top: lerp(figBox.y, slotY, f).toFixed(1) + 'px',
+    width: lerp(figBox.w, figSlot.w, f).toFixed(1) + 'px', height: lerp(figBox.h, figSlot.h, f).toFixed(1) + 'px',
+    opacity: clamp(prog(t, 11.0, 11.08)).toFixed(3) });
+
+  // export
+  const dIn = prog(t, 13.32, 13.6);
+  backdrop.style.display = dlg.style.display = t >= 13.32 ? '' : 'none';
+  backdrop.style.opacity = easeOut(dIn).toFixed(3);
+  dlg.style.opacity = clamp(dIn * 2.5).toFixed(3);
+  dlg.style.transform = `translateY(${((1 - easeOut(dIn)) * 34).toFixed(1)}px) scale(${lerp(0.96, 1, easeOut(dIn)).toFixed(4)})`;
+  pre.scrollTop = Math.round(preMax * easeInOut(prog(t, 14.4, 16.0)));
+
+  // captions
+  for (const [id, a, b] of [['cap1', 5.2, 9.4], ['cap2', 9.6, 12.9], ['cap3', 13.1, 16.4]]) {
+    const node = $(id), i = easeOut(prog(t, a, a + 0.3)), o = easeIn(prog(t, b - 0.2, b));
+    node.style.display = t >= a && t < b ? '' : 'none';
+    node.style.opacity = (i * (1 - o)).toFixed(3);
+    node.style.transform = `translateY(${((1 - i) * 22 - o * 14).toFixed(1)}px)`;
+    node.querySelector('mark').style.setProperty('--w', (easeInOut(prog(t, a + 0.35, a + 0.8)) * 100).toFixed(1) + '%');
+  }
+
+  // ---- 6. outro
+  const s6 = $('s6');
+  s6.style.display = t >= 16.5 ? '' : 'none';
+  const w6 = easeOut(prog(t, 16.5, 16.9)), b6 = easeOut(prog(t, 16.75, 17.1));
+  s6.querySelector('.wordmark').style.cssText = `opacity:${w6.toFixed(3)};transform:translateY(${((1 - w6) * 40).toFixed(1)}px)`;
+  s6.querySelector('.sub').style.cssText = `opacity:${b6.toFixed(3)};transform:translateY(${((1 - b6) * 26).toFixed(1)}px)`;
+  for (const tube of TUBES) {
+    const a = easeOut(prog(t, tube.at - 0.25, tube.at + 0.05)), fill = easeOut(prog(t, tube.at, tube.at + 0.7));
+    tube.node.style.opacity = a.toFixed(3);
+    tube.node.style.transform = `translateY(${((1 - a) * 40).toFixed(1)}px)`;
+    const wobble = Math.sin(prog(t, tube.at, tube.at + 0.9) * Math.PI * 3) * (1 - prog(t, tube.at, tube.at + 0.9)) * 0.035;
+    tube.fill.style.height = ((tube.level * fill + wobble) * 100).toFixed(2) + '%';
+  }
+  const f6 = easeOut(prog(t, 18.0, 18.4));
+  $('foot').style.cssText = `opacity:${f6.toFixed(3)};transform:translateY(${((1 - f6) * 18).toFixed(1)}px)`;
+}
+
+window.seek = t => { seek(t); return new Promise(done => { requestAnimationFrame(() => done(true)); setTimeout(() => done(true), 60); }); };
+seek(Number(new URLSearchParams(location.search).get('t') ?? 0));
+window.ready = true;
+</script>
+</body>
+</html>

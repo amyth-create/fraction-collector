@@ -2,7 +2,7 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "paper-notes",
+      "name": "fraction-collector",
       "runtimeExecutable": "python",
       "runtimeArgs": ["-m", "http.server", "8770", "--bind", "127.0.0.1", "--directory", "webapp"],
       "port": 8770

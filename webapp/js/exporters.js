@@ -77,7 +77,7 @@ export function buildMarkdown(paper, items, types, { groupBy = 'type', figures =
     `source_pdf: ${JSON.stringify(paper.name)}`,
     `pages: ${paper.pages}`,
     `exported: ${today()}`,
-    `tags: [${['paper-notes', ...usedTags].join(', ')}]`,
+    `tags: [${['fraction-collector', ...usedTags].join(', ')}]`,
     '---',
     '',
     `# ${paper.title}`,

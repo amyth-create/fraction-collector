@@ -1,0 +1,84 @@
+{
+ "title": "Trace-based Just-in-Time Type Specialization for Dynamic Languages",
+ "paper": {
+  "name": "sample-paper.pdf",
+  "pages": 14
+ },
+ "page": {
+  "n": 2,
+  "w": 900,
+  "h": 1164
+ },
+ "marks": {
+  "green": [
+   [
+    0.1078,
+    0.36754,
+    0.4789,
+    0.38042
+   ],
+   [
+    0.08819,
+    0.38013,
+    0.1198,
+    0.39301
+   ]
+  ],
+  "yellow": [
+   [
+    0.1078,
+    0.49333,
+    0.47892,
+    0.50622
+   ],
+   [
+    0.08819,
+    0.50593,
+    0.35568,
+    0.51882
+   ]
+  ],
+  "red": [
+   [
+    0.32733,
+    0.31724,
+    0.47887,
+    0.33013
+   ],
+   [
+    0.08819,
+    0.32983,
+    0.47887,
+    0.34272
+   ],
+   [
+    0.08819,
+    0.34243,
+    0.12753,
+    0.35532
+   ]
+  ]
+ },
+ "quotes": {
+  "green": "We solve the nested loop problem by recording nested trace trees.",
+  "yellow": "These techniques allow a VM to dynamically translate a program to nested, type-specialized trace trees.",
+  "red": "In essence, this is a form of unintended tail duplication, which can easily overflow the code cache."
+ },
+ "figure": [
+  0.51722,
+  0.23754,
+  0.90333,
+  0.47723
+ ],
+ "markdown": "---\ntitle: \"Trace-based Just-in-Time Type Specialization for Dynamic Languages\"\nsource_pdf: \"sample-paper.pdf\"\npages: 14\nexported: 2026-12-23\ntags: [fraction-collector, important-point, study-notes, to-dive-into, for-reference]\n---\n\n# Trace-based Just-in-Time Type Specialization for Dynamic Languages\n\n## Study notes\n\n- \"These techniques allow a VM to dynamically translate a program to nested, type-specialized trace trees.\" (p. 2) #study-notes ^h-0002\n\n## Important point\n\n- \"We solve the nested loop problem by recording nested trace trees.\" (p. 2) #important-point ^h-0001\n\n## To dive into\n\n- \"In essence, this is a form of unintended tail duplication, which can easily overflow the code cache.\" (p. 2) #to-dive-into ^h-0003\n\n## For reference\n\n- Figure (p. 2) #for-reference ^f-0004\n  ![Figure, p. 2](figures/trace-based-just-in-time-type-specialization-for-dynamic-lan-f-0004.png)\n",
+ "files": [
+  "figures/trace-based-just-in-time-type-specialization-for-dynamic-lan-f-0004.png"
+ ],
+ "labels": {
+  "yellow": "Study notes",
+  "green": "Important point",
+  "red": "To dive into",
+  "blue": "For reference"
+ },
+ "slug": "trace-based-just-in-time-type-specialization-for-dynamic-lan"
+}

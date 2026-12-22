@@ -17,3 +17,12 @@ __pycache__/
 
 # Spike scratch output
 spikes/notion/out/
+
+# Launch video: keep the result and the scripts, not the heavy intermediates
+brag-output/work/frames/
+brag-output/work/stills/
+brag-output/work/pydeps/
+brag-output/work/edge-profile/
+brag-output/work/assets/*.png
+brag-output/work/assets/*.jpg
+brag-output/work/*.wav

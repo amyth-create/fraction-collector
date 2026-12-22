@@ -1,0 +1,1 @@
+Every paper is a mixture. Fraction Collector is a PDF reader that separates it: highlight a sentence, say what kind of note it is, box the figures worth keeping, then export everything to Markdown or Word, sorted by colour.

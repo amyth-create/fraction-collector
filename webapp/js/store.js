@@ -6,6 +6,7 @@
 // The Android app will replace this file with a bridge to Kotlin; nothing else
 // in the web app touches IndexedDB or localStorage.
 
+// The app's first name. Kept so papers saved before the rename still open.
 const DB_NAME = 'paper-notes';
 const DB_VERSION = 1;
 

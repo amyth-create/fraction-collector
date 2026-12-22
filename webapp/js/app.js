@@ -1,4 +1,4 @@
-// Paper Notes: the page around the PDF. Owns the current paper, the notes
+// Fraction Collector: the page around the PDF. Owns the current paper, the notes
 // panel, the dialogs and the export. The PDF surface is in reader.js, storage
 // in store.js, file formats in exporters.js.
 
@@ -166,7 +166,7 @@ function nextId(prefix) {
 function showLibrary(show) {
   document.body.classList.toggle('show-library', show || !state.paper);
   const inLibrary = document.body.classList.contains('show-library');
-  $('docTitle').textContent = inLibrary || !state.paper ? 'Paper Notes' : state.paper.title;
+  $('docTitle').textContent = inLibrary || !state.paper ? 'Fraction Collector' : state.paper.title;
   $('btnLibrary').setAttribute('aria-pressed', String(inLibrary && !!state.paper));
   if (inLibrary) {
     setMode('select');
@@ -817,6 +817,6 @@ async function start() {
 }
 
 // For tests in the browser console, and later for the Android bridge.
-window.paperNotes = { state, reader, store, openPaper, openSample, addHighlight, exportFile, setMode };
+window.fractionCollector = { state, reader, store, openPaper, openSample, addHighlight, exportFile, setMode };
 
 start();
