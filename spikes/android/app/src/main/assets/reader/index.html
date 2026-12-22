@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>M0 Reader</title>
+  <link rel="stylesheet" href="reader.css">
+</head>
+<body>
+  <div id="toolbar">
+    <span class="label">Highlight as</span>
+    <button class="hl" data-colour="yellow" type="button">Method</button>
+    <button class="hl" data-colour="green" type="button">Result</button>
+    <button class="hl" data-colour="red" type="button">Disagree</button>
+    <button class="hl" data-colour="blue" type="button">Follow up</button>
+    <span class="spacer"></span>
+    <span id="message"></span>
+    <button id="clearAll" type="button">Clear</button>
+  </div>
+
+  <!-- The unmodified PDF.js viewer. It supplies scroll, zoom, page jump and search. -->
+  <iframe id="viewerFrame" title="PDF viewer"></iframe>
+
+  <div id="panel">
+    <div id="panelHead">Highlights <span id="hlCount">0</span></div>
+    <ol id="hlList"></ol>
+  </div>
+
+  <script type="module" src="reader.js"></script>
+</body>
+</html>

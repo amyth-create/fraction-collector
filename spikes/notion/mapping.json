@@ -1,0 +1,24 @@
+{
+  "_comment": "Prototype of the mapping file in plan section 7.6. Column names live here and nowhere else.",
+  "hub": "BO x HPLC Automation - Research Hub",
+  "database_id": "00756ffc-0c78-4f19-a7f3-6b10f367af91",
+  "data_source_id": "5a7c187e-e4c0-4d0d-a748-89c27c32a685",
+  "columns": {
+    "title":          { "name": "Name",           "type": "title" },
+    "doi":            { "name": "DOI",            "type": "rich_text" },
+    "link":           { "name": "Link",           "type": "url" },
+    "queue_flag":     { "name": "Reading queue",  "type": "checkbox" },
+    "priority":       { "name": "Priority",       "type": "select", "order": ["High", "Medium", "Low"] },
+    "relevance":      { "name": "Relevance",      "type": "select", "order": ["Core", "Adjacent", "Context"] },
+    "status":         { "name": "Status",         "type": "select", "values": { "unread": "Unread", "reading": "Reading", "read": "Read" } },
+    "pdf":            { "name": "PDF",            "type": "files" },
+    "added":          { "name": "Added",          "type": "date" },
+    "summary_source": { "name": "Summary source", "type": "select" },
+    "use_in_build":   { "name": "Use in build",   "type": "select" },
+    "key_result":     { "name": "Key result",     "type": "rich_text" },
+    "authors":        { "name": "Authors",        "type": "relation" },
+    "concepts":       { "name": "Concepts",       "type": "relation" },
+    "year":           { "name": "Year",           "type": "number" },
+    "venue":          { "name": "Venue",          "type": "rich_text" }
+  }
+}

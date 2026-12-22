@@ -1,0 +1,19 @@
+# Secrets
+.env
+local.properties
+
+# Android / Gradle
+.gradle/
+build/
+.idea/
+*.iml
+captures/
+.cxx/
+*.apk
+*.aab
+
+# Python
+__pycache__/
+
+# Spike scratch output
+spikes/notion/out/

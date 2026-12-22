@@ -1,0 +1,378 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 4851 >>
+stream
+BT /F2 15 Tf 50 800 Td (Closed-loop Bayesian optimisation of HPLC methods: an M0 test document) Tj ET
+BT /F1 9 Tf 50 782 Td (Generated sample for the reader spike. Two columns, three pages, real text layer.) Tj ET
+BT /F1 9.5 Tf 12 TL 50 752 Td
+([p1 left para 1] The acquisition function) Tj T*
+(balances exploring uncertain regions against) Tj T*
+(exploiting the current best method. Peak) Tj T*
+(tracking between runs remains the main) Tj T*
+(obstacle, because elution order changes with) Tj T*
+(selectivity. Retention models based on linear) Tj T*
+(solvent strength theory reduce the number of) Tj T*
+(experiments required.) Tj T*
+() Tj T*
+([p1 left para 2] We compare expected) Tj T*
+(improvement with a batch variant that proposes) Tj T*
+(four injections per iteration. Resolution of) Tj T*
+(the critical pair improved from 0.8 to 1.9) Tj T*
+(within twelve automated experiments. The) Tj T*
+(stopping rule ends the campaign when the) Tj T*
+(predicted gain falls below the run-to-run) Tj T*
+(noise.) Tj T*
+() Tj T*
+([p1 left para 3] Instrument control used the) Tj T*
+(vendor interface, so no manual intervention) Tj T*
+(was needed overnight. A hybrid approach seeds) Tj T*
+(the surrogate with mechanistic predictions and) Tj T*
+(corrects them with data. Robustness was) Tj T*
+(checked by perturbing flow rate and column) Tj T*
+(temperature around the optimum.) Tj T*
+() Tj T*
+([p1 left para 4] Limitations include a single) Tj T*
+(stationary phase and a sample with only nine) Tj T*
+(known components. Bayesian optimisation treats) Tj T*
+(method development as a search over gradient) Tj T*
+(time, temperature and pH. A Gaussian process) Tj T*
+(surrogate predicts the chromatographic) Tj T*
+(response function from a few scouting runs.) Tj T*
+() Tj T*
+([p1 left para 5] The acquisition function) Tj T*
+(balances exploring uncertain regions against) Tj T*
+(exploiting the current best method. Peak) Tj T*
+(tracking between runs remains the main) Tj T*
+(obstacle, because elution order changes with) Tj T*
+(selectivity. Retention models based on linear) Tj T*
+(solvent strength theory reduce the number of) Tj T*
+(experiments required.) Tj T*
+() Tj T*
+([p1 left para 6] We compare expected) Tj T*
+(improvement with a batch variant that proposes) Tj T*
+(four injections per iteration. Resolution of) Tj T*
+(the critical pair improved from 0.8 to 1.9) Tj T*
+(within twelve automated experiments. The) Tj T*
+(stopping rule ends the campaign when the) Tj T*
+(predicted gain falls below the run-to-run) Tj T*
+(noise.) Tj T*
+() Tj T*
+ET
+BT /F1 9.5 Tf 12 TL 310 752 Td
+([p1 right para 1] The stopping rule ends the) Tj T*
+(campaign when the predicted gain falls below) Tj T*
+(the run-to-run noise. Instrument control used) Tj T*
+(the vendor interface, so no manual) Tj T*
+(intervention was needed overnight. A hybrid) Tj T*
+(approach seeds the surrogate with mechanistic) Tj T*
+(predictions and corrects them with data.) Tj T*
+() Tj T*
+([p1 right para 2] Robustness was checked by) Tj T*
+(perturbing flow rate and column temperature) Tj T*
+(around the optimum. Limitations include a) Tj T*
+(single stationary phase and a sample with only) Tj T*
+(nine known components. Bayesian optimisation) Tj T*
+(treats method development as a search over) Tj T*
+(gradient time, temperature and pH.) Tj T*
+() Tj T*
+([p1 right para 3] A Gaussian process surrogate) Tj T*
+(predicts the chromatographic response function) Tj T*
+(from a few scouting runs. The acquisition) Tj T*
+(function balances exploring uncertain regions) Tj T*
+(against exploiting the current best method.) Tj T*
+(Peak tracking between runs remains the main) Tj T*
+(obstacle, because elution order changes with) Tj T*
+(selectivity.) Tj T*
+() Tj T*
+([p1 right para 4] Retention models based on) Tj T*
+(linear solvent strength theory reduce the) Tj T*
+(number of experiments required. We compare) Tj T*
+(expected improvement with a batch variant that) Tj T*
+(proposes four injections per iteration.) Tj T*
+(Resolution of the critical pair improved from) Tj T*
+(0.8 to 1.9 within twelve automated) Tj T*
+(experiments.) Tj T*
+() Tj T*
+([p1 right para 5] The stopping rule ends the) Tj T*
+(campaign when the predicted gain falls below) Tj T*
+(the run-to-run noise. Instrument control used) Tj T*
+(the vendor interface, so no manual) Tj T*
+(intervention was needed overnight. A hybrid) Tj T*
+(approach seeds the surrogate with mechanistic) Tj T*
+(predictions and corrects them with data.) Tj T*
+() Tj T*
+([p1 right para 6] Robustness was checked by) Tj T*
+(perturbing flow rate and column temperature) Tj T*
+(around the optimum. Limitations include a) Tj T*
+(single stationary phase and a sample with only) Tj T*
+(nine known components. Bayesian optimisation) Tj T*
+(treats method development as a search over) Tj T*
+(gradient time, temperature and pH.) Tj T*
+() Tj T*
+ET
+BT /F1 8 Tf 290 32 Td (page 1) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 4639 >>
+stream
+BT /F1 9.5 Tf 12 TL 50 752 Td
+([p2 left para 1] Retention models based on) Tj T*
+(linear solvent strength theory reduce the) Tj T*
+(number of experiments required. We compare) Tj T*
+(expected improvement with a batch variant that) Tj T*
+(proposes four injections per iteration.) Tj T*
+(Resolution of the critical pair improved from) Tj T*
+(0.8 to 1.9 within twelve automated) Tj T*
+(experiments.) Tj T*
+() Tj T*
+([p2 left para 2] The stopping rule ends the) Tj T*
+(campaign when the predicted gain falls below) Tj T*
+(the run-to-run noise. Instrument control used) Tj T*
+(the vendor interface, so no manual) Tj T*
+(intervention was needed overnight. A hybrid) Tj T*
+(approach seeds the surrogate with mechanistic) Tj T*
+(predictions and corrects them with data.) Tj T*
+() Tj T*
+([p2 left para 3] Robustness was checked by) Tj T*
+(perturbing flow rate and column temperature) Tj T*
+(around the optimum. Limitations include a) Tj T*
+(single stationary phase and a sample with only) Tj T*
+(nine known components. Bayesian optimisation) Tj T*
+(treats method development as a search over) Tj T*
+(gradient time, temperature and pH.) Tj T*
+() Tj T*
+([p2 left para 4] A Gaussian process surrogate) Tj T*
+(predicts the chromatographic response function) Tj T*
+(from a few scouting runs. The acquisition) Tj T*
+(function balances exploring uncertain regions) Tj T*
+(against exploiting the current best method.) Tj T*
+(Peak tracking between runs remains the main) Tj T*
+(obstacle, because elution order changes with) Tj T*
+(selectivity.) Tj T*
+() Tj T*
+([p2 left para 5] Retention models based on) Tj T*
+(linear solvent strength theory reduce the) Tj T*
+(number of experiments required. We compare) Tj T*
+(expected improvement with a batch variant that) Tj T*
+(proposes four injections per iteration.) Tj T*
+(Resolution of the critical pair improved from) Tj T*
+(0.8 to 1.9 within twelve automated) Tj T*
+(experiments.) Tj T*
+() Tj T*
+([p2 left para 6] The stopping rule ends the) Tj T*
+(campaign when the predicted gain falls below) Tj T*
+(the run-to-run noise. Instrument control used) Tj T*
+(the vendor interface, so no manual) Tj T*
+(intervention was needed overnight. A hybrid) Tj T*
+(approach seeds the surrogate with mechanistic) Tj T*
+(predictions and corrects them with data.) Tj T*
+() Tj T*
+ET
+BT /F1 9.5 Tf 12 TL 310 752 Td
+([p2 right para 1] A hybrid approach seeds the) Tj T*
+(surrogate with mechanistic predictions and) Tj T*
+(corrects them with data. Robustness was) Tj T*
+(checked by perturbing flow rate and column) Tj T*
+(temperature around the optimum. Limitations) Tj T*
+(include a single stationary phase and a sample) Tj T*
+(with only nine known components.) Tj T*
+() Tj T*
+([p2 right para 2] Bayesian optimisation treats) Tj T*
+(method development as a search over gradient) Tj T*
+(time, temperature and pH. A Gaussian process) Tj T*
+(surrogate predicts the chromatographic) Tj T*
+(response function from a few scouting runs.) Tj T*
+(The acquisition function balances exploring) Tj T*
+(uncertain regions against exploiting the) Tj T*
+(current best method.) Tj T*
+() Tj T*
+([p2 right para 3] Peak tracking between runs) Tj T*
+(remains the main obstacle, because elution) Tj T*
+(order changes with selectivity. Retention) Tj T*
+(models based on linear solvent strength theory) Tj T*
+(reduce the number of experiments required. We) Tj T*
+(compare expected improvement with a batch) Tj T*
+(variant that proposes four injections per) Tj T*
+(iteration.) Tj T*
+() Tj T*
+([p2 right para 4] Resolution of the critical) Tj T*
+(pair improved from 0.8 to 1.9 within twelve) Tj T*
+(automated experiments. The stopping rule ends) Tj T*
+(the campaign when the predicted gain falls) Tj T*
+(below the run-to-run noise. Instrument control) Tj T*
+(used the vendor interface, so no manual) Tj T*
+(intervention was needed overnight.) Tj T*
+() Tj T*
+([p2 right para 5] A hybrid approach seeds the) Tj T*
+(surrogate with mechanistic predictions and) Tj T*
+(corrects them with data. Robustness was) Tj T*
+(checked by perturbing flow rate and column) Tj T*
+(temperature around the optimum. Limitations) Tj T*
+(include a single stationary phase and a sample) Tj T*
+(with only nine known components.) Tj T*
+() Tj T*
+([p2 right para 6] Bayesian optimisation treats) Tj T*
+(method development as a search over gradient) Tj T*
+(time, temperature and pH. A Gaussian process) Tj T*
+(surrogate predicts the chromatographic) Tj T*
+(response function from a few scouting runs.) Tj T*
+(The acquisition function balances exploring) Tj T*
+(uncertain regions against exploiting the) Tj T*
+(current best method.) Tj T*
+() Tj T*
+ET
+BT /F1 8 Tf 290 32 Td (page 2) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 4631 >>
+stream
+BT /F1 9.5 Tf 12 TL 50 752 Td
+([p3 left para 1] Resolution of the critical) Tj T*
+(pair improved from 0.8 to 1.9 within twelve) Tj T*
+(automated experiments. The stopping rule ends) Tj T*
+(the campaign when the predicted gain falls) Tj T*
+(below the run-to-run noise. Instrument control) Tj T*
+(used the vendor interface, so no manual) Tj T*
+(intervention was needed overnight.) Tj T*
+() Tj T*
+([p3 left para 2] A hybrid approach seeds the) Tj T*
+(surrogate with mechanistic predictions and) Tj T*
+(corrects them with data. Robustness was) Tj T*
+(checked by perturbing flow rate and column) Tj T*
+(temperature around the optimum. Limitations) Tj T*
+(include a single stationary phase and a sample) Tj T*
+(with only nine known components.) Tj T*
+() Tj T*
+([p3 left para 3] Bayesian optimisation treats) Tj T*
+(method development as a search over gradient) Tj T*
+(time, temperature and pH. A Gaussian process) Tj T*
+(surrogate predicts the chromatographic) Tj T*
+(response function from a few scouting runs.) Tj T*
+(The acquisition function balances exploring) Tj T*
+(uncertain regions against exploiting the) Tj T*
+(current best method.) Tj T*
+() Tj T*
+([p3 left para 4] Peak tracking between runs) Tj T*
+(remains the main obstacle, because elution) Tj T*
+(order changes with selectivity. Retention) Tj T*
+(models based on linear solvent strength theory) Tj T*
+(reduce the number of experiments required. We) Tj T*
+(compare expected improvement with a batch) Tj T*
+(variant that proposes four injections per) Tj T*
+(iteration.) Tj T*
+() Tj T*
+([p3 left para 5] Resolution of the critical) Tj T*
+(pair improved from 0.8 to 1.9 within twelve) Tj T*
+(automated experiments. The stopping rule ends) Tj T*
+(the campaign when the predicted gain falls) Tj T*
+(below the run-to-run noise. Instrument control) Tj T*
+(used the vendor interface, so no manual) Tj T*
+(intervention was needed overnight.) Tj T*
+() Tj T*
+([p3 left para 6] A hybrid approach seeds the) Tj T*
+(surrogate with mechanistic predictions and) Tj T*
+(corrects them with data. Robustness was) Tj T*
+(checked by perturbing flow rate and column) Tj T*
+(temperature around the optimum. Limitations) Tj T*
+(include a single stationary phase and a sample) Tj T*
+(with only nine known components.) Tj T*
+() Tj T*
+ET
+BT /F1 9.5 Tf 12 TL 310 752 Td
+([p3 right para 1] Limitations include a single) Tj T*
+(stationary phase and a sample with only nine) Tj T*
+(known components. Bayesian optimisation treats) Tj T*
+(method development as a search over gradient) Tj T*
+(time, temperature and pH. A Gaussian process) Tj T*
+(surrogate predicts the chromatographic) Tj T*
+(response function from a few scouting runs.) Tj T*
+() Tj T*
+([p3 right para 2] The acquisition function) Tj T*
+(balances exploring uncertain regions against) Tj T*
+(exploiting the current best method. Peak) Tj T*
+(tracking between runs remains the main) Tj T*
+(obstacle, because elution order changes with) Tj T*
+(selectivity. Retention models based on linear) Tj T*
+(solvent strength theory reduce the number of) Tj T*
+(experiments required.) Tj T*
+() Tj T*
+([p3 right para 3] We compare expected) Tj T*
+(improvement with a batch variant that proposes) Tj T*
+(four injections per iteration. Resolution of) Tj T*
+(the critical pair improved from 0.8 to 1.9) Tj T*
+(within twelve automated experiments. The) Tj T*
+(stopping rule ends the campaign when the) Tj T*
+(predicted gain falls below the run-to-run) Tj T*
+(noise.) Tj T*
+() Tj T*
+([p3 right para 4] Instrument control used the) Tj T*
+(vendor interface, so no manual intervention) Tj T*
+(was needed overnight. A hybrid approach seeds) Tj T*
+(the surrogate with mechanistic predictions and) Tj T*
+(corrects them with data. Robustness was) Tj T*
+(checked by perturbing flow rate and column) Tj T*
+(temperature around the optimum.) Tj T*
+() Tj T*
+([p3 right para 5] Limitations include a single) Tj T*
+(stationary phase and a sample with only nine) Tj T*
+(known components. Bayesian optimisation treats) Tj T*
+(method development as a search over gradient) Tj T*
+(time, temperature and pH. A Gaussian process) Tj T*
+(surrogate predicts the chromatographic) Tj T*
+(response function from a few scouting runs.) Tj T*
+() Tj T*
+([p3 right para 6] The acquisition function) Tj T*
+(balances exploring uncertain regions against) Tj T*
+(exploiting the current best method. Peak) Tj T*
+(tracking between runs remains the main) Tj T*
+(obstacle, because elution order changes with) Tj T*
+(selectivity. Retention models based on linear) Tj T*
+(solvent strength theory reduce the number of) Tj T*
+(experiments required.) Tj T*
+() Tj T*
+ET
+BT /F1 8 Tf 290 32 Td (page 3) Tj ET
+endstream
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000133 00000 n 
+0000000230 00000 n 
+0000000332 00000 n 
+0000000468 00000 n 
+0000005371 00000 n 
+0000005507 00000 n 
+0000010198 00000 n 
+0000010335 00000 n 
+trailer
+<< /Size 11 /Root 1 0 R >>
+startxref
+15019
+%%EOF

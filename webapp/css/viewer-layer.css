@@ -1,0 +1,74 @@
+/* Loaded into the PDF.js viewer's document by js/reader.js. It is a file, not an
+   inline style, because the viewer's Content Security Policy blocks inline CSS. */
+
+/* The app has its own bar, so the viewer's toolbar is switched off. */
+:root {
+  --toolbar-height: 0px !important;
+  --body-bg-color: light-dark(#eceae4, #1a1917) !important;
+}
+.toolbar, #toolbarContainer, #viewsManager, #secondaryToolbar, #findbar { display: none !important; }
+
+/* One layer per page. Marks are sized as percentages of the page, so they stay
+   aligned while PDF.js rescales a page. */
+.prLayer { position: absolute; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+
+.prLayer > * { --c: 150 146 136; position: absolute; }
+.prLayer > .c-yellow { --c: 245 196 0; }
+.prLayer > .c-green  { --c: 52 181 86; }
+.prLayer > .c-red    { --c: 239 75 63; }
+.prLayer > .c-blue   { --c: 47 134 246; }
+.prLayer > .c-purple { --c: 155 93 229; }
+.prLayer > .c-orange { --c: 245 138 31; }
+.prLayer > .c-teal   { --c: 18 181 166; }
+.prLayer > .c-pink   { --c: 236 95 164; }
+
+/* Text highlight */
+.prMark { border-radius: 2px; background: rgb(var(--c) / 0.42); mix-blend-mode: multiply; }
+
+/* Dot at the end of a highlight that carries a note */
+.prDot {
+  width: 9px;
+  height: 9px;
+  margin: -4px 0 0 -3px;
+  border-radius: 50%;
+  background: rgb(var(--c));
+  box-shadow: 0 0 0 1.5px #fff;
+}
+
+/* Saved figure region */
+.prRegion {
+  border: 2px solid rgb(var(--c));
+  border-radius: 3px;
+  background: rgb(var(--c) / 0.08);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.7);
+}
+
+/* Pinned note */
+.prPin {
+  width: 26px;
+  height: 26px;
+  margin: -26px 0 0 0;
+  border-radius: 50% 50% 50% 2px;
+  background: rgb(var(--c));
+  box-shadow: 0 0 0 2px #fff, 0 2px 6px rgb(0 0 0 / 0.35);
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* Rubber band while a figure is being boxed */
+.prBand {
+  border: 2px dashed #1f1d1a;
+  background: rgb(47 134 246 / 0.14);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.8);
+}
+
+.prFlash { animation: prflash 1.2s ease-out; }
+@keyframes prflash {
+  0%, 60% { box-shadow: 0 0 0 4px rgb(var(--c) / 0.75); }
+  100% { box-shadow: 0 0 0 4px rgb(var(--c) / 0); }
+}
+
+/* Figure and Note tools: the layer takes the pointer, so a finger draws instead of scrolling. */
+.prDraw .prLayer { pointer-events: auto; touch-action: none; cursor: crosshair; }
+.prDraw .prLayer > * { pointer-events: none; }
+.prDraw .textLayer { user-select: none; -webkit-user-select: none; }
